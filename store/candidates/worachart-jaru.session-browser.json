@@ -1,0 +1,25 @@
+{
+  "id": "worachart-jaru.session-browser",
+  "publisher": "worachart-jaru",
+  "name": "Session Browser",
+  "description": "Live Session Browser for PostgreSQL, Oracle, SQL Server, MySQL family, and ClickHouse (Universal frontend-only with 1-click Copy Kill SQL).",
+  "version": "1.0.0",
+  "repository": "https://github.com/boomwj/dbx-session-browser",
+  "license": "MIT",
+  "engines": {
+    "dbx": ">=0.6.50",
+    "host_api": "^1.4"
+  },
+  "permissions": [
+    "host.connections:read",
+    "host.data:read",
+    "host.plans:read",
+    "host.storage"
+  ],
+  "artifact": {
+    "target": "universal",
+    "url": "https://github.com/boomwj/dbx-session-browser/releases/download/v1.0.0/worachart-jaru.session-browser-1.0.0-universal.dbxp",
+    "sha256": "e026685e742016613e2645e6044a4931b593f6d34a951fb5258b91ef652d7c0a",
+    "size": 140273
+  }
+}

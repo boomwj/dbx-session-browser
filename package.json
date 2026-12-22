@@ -1,0 +1,41 @@
+{
+  "name": "dbx-session-browser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "bun test",
+    "build:ui:universal": "vite build --mode universal",
+    "build:ui:sidecar": "vite build --mode sidecar",
+    "build:sidecar": "bun build sidecar/src/index.ts --compile --outfile build/bin/windows-x64/session-browser-sidecar.exe",
+    "bump": "node scripts/bump-version.mjs patch",
+    "bump:minor": "node scripts/bump-version.mjs minor",
+    "bump:major": "node scripts/bump-version.mjs major",
+    "package:universal:raw": "bun run build:ui:universal && node scripts/package.mjs universal",
+    "package:sidecar:raw": "bun run build:ui:sidecar && bun run build:sidecar && node scripts/package.mjs sidecar",
+    "package:all:current": "bun run package:universal:raw && bun run package:sidecar:raw",
+    "package:universal": "bun run bump && bun run package:universal:raw",
+    "package:sidecar": "bun run bump && bun run package:sidecar:raw",
+    "package:all": "bun run bump && bun run package:all:current",
+    "store:metadata": "node scripts/store-metadata.mjs"
+  },
+  "dependencies": {
+    "mysql2": "^3.27.0",
+    "oracledb": "^6.7.0",
+    "pg": "^8.13.1",
+    "sql-formatter": "^15.10.1",
+    "tedious": "^18.6.1",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "jszip": "^3.10.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vue-tsc": "^2.2.0"
+  }
+}

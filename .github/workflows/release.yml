@@ -1,0 +1,47 @@
+name: Release DBX Plugins
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Package Universal & Windows Sidecar (.dbxp)
+        run: bun run package:all:current
+
+      - name: Run test suite
+        run: bun test
+
+      - name: Generate DBX Store candidate metadata
+        run: bun run store:metadata "${{ github.repository }}"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.dbxp
+            store/candidates/*.json
+            store/publishers/*.json
+          generate_release_notes: true

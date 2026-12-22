@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/t8y2/dbx/main/plugins/manifest.schema.json",
+  "manifest_version": 1,
+  "id": "worachart-jaru.session-browser-sidecar",
+  "name": "Session Browser (Direct Kill Sidecar)",
+  "version": "1.0.0",
+  "publisher": "worachart-jaru",
+  "description": "Live Session Browser for PostgreSQL, Oracle, SQL Server, MySQL family, and ClickHouse with native Windows sidecar for direct Kill/Cancel on direct TCP/HTTP connections.",
+  "icon": "assets/plugin.svg",
+  "engines": {
+    "dbx": ">=0.6.50",
+    "host_api": "^1.4"
+  },
+  "permissions": [
+    "host.connections:read",
+    "host.data:read",
+    "host.plans:read",
+    "host.storage"
+  ],
+  "entrypoints": {
+    "backend": {
+      "executable": "bin/windows-x64/session-browser-sidecar.exe"
+    },
+    "ui": {
+      "root": "ui",
+      "entry": "ui/index.html"
+    }
+  },
+  "contributions": [
+    {
+      "type": "workbench",
+      "id": "worachart-jaru.session-browser-sidecar.workbench",
+      "label": "Session Browser (Sidecar)",
+      "description": "Inspect live sessions and execute direct Kill/Cancel over TCP/HTTP across PostgreSQL, Oracle, SQL Server, MySQL family, and ClickHouse.",
+      "icon": "assets/plugin.svg"
+    },
+    {
+      "type": "context-menu",
+      "id": "worachart-jaru.session-browser-sidecar.open-connection",
+      "label": "Session Browser (Sidecar)",
+      "menu": "connection",
+      "action": {
+        "type": "open-workbench",
+        "workbench": "worachart-jaru.session-browser-sidecar.workbench"
+      }
+    },
+    {
+      "type": "command",
+      "id": "worachart-jaru.session-browser-sidecar.open-toolbar",
+      "label": "Session Browser (Sidecar)",
+      "description": "Open Live Session Browser (Direct Kill Sidecar)",
+      "icon": "assets/plugin.svg",
+      "action": {
+        "type": "open-workbench",
+        "workbench": "worachart-jaru.session-browser-sidecar.workbench"
+      }
+    },
+    {
+      "type": "menus",
+      "id": "worachart-jaru.session-browser-sidecar.menus",
+      "items": [
+        {
+          "location": "appToolbar",
+          "command": "worachart-jaru.session-browser-sidecar.open-toolbar",
+          "group": "navigation",
+          "order": 91,
+          "default_visible": true
+        },
+        {
+          "location": "commandPalette",
+          "command": "worachart-jaru.session-browser-sidecar.open-toolbar",
+          "group": "navigation",
+          "order": 91
+        }
+      ]
+    }
+  ]
+}
