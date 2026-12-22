@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/t8y2/dbx/main/plugins/manifest.schema.json",
   "manifest_version": 1,
-  "id": "boomwj.session-browser-sidecar",
+  "id": "io.github.boomwj.session-browser-sidecar",
   "name": "Session Browser (Direct Kill Sidecar)",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "boomwj",
   "description": "Live Session Browser for PostgreSQL, Oracle, SQL Server, MySQL family, and ClickHouse with native Windows sidecar for direct Kill/Cancel on direct TCP/HTTP connections.",
   "icon": "assets/plugin.svg",
@@ -30,46 +30,46 @@
   "contributions": [
     {
       "type": "workbench",
-      "id": "boomwj.session-browser-sidecar.workbench",
+      "id": "io.github.boomwj.session-browser-sidecar.workbench",
       "label": "Session Browser (Sidecar)",
       "description": "Inspect live sessions and execute direct Kill/Cancel over TCP/HTTP across PostgreSQL, Oracle, SQL Server, MySQL family, and ClickHouse.",
       "icon": "assets/plugin.svg"
     },
     {
       "type": "context-menu",
-      "id": "boomwj.session-browser-sidecar.open-connection",
+      "id": "io.github.boomwj.session-browser-sidecar.open-connection",
       "label": "Session Browser (Sidecar)",
       "menu": "connection",
       "action": {
         "type": "open-workbench",
-        "workbench": "boomwj.session-browser-sidecar.workbench"
+        "workbench": "io.github.boomwj.session-browser-sidecar.workbench"
       }
     },
     {
       "type": "command",
-      "id": "boomwj.session-browser-sidecar.open-toolbar",
+      "id": "io.github.boomwj.session-browser-sidecar.open-toolbar",
       "label": "Session Browser (Sidecar)",
       "description": "Open Live Session Browser (Direct Kill Sidecar)",
       "icon": "assets/plugin.svg",
       "action": {
         "type": "open-workbench",
-        "workbench": "boomwj.session-browser-sidecar.workbench"
+        "workbench": "io.github.boomwj.session-browser-sidecar.workbench"
       }
     },
     {
       "type": "menus",
-      "id": "boomwj.session-browser-sidecar.menus",
+      "id": "io.github.boomwj.session-browser-sidecar.menus",
       "items": [
         {
           "location": "appToolbar",
-          "command": "boomwj.session-browser-sidecar.open-toolbar",
+          "command": "io.github.boomwj.session-browser-sidecar.open-toolbar",
           "group": "navigation",
           "order": 91,
           "default_visible": true
         },
         {
           "location": "commandPalette",
-          "command": "boomwj.session-browser-sidecar.open-toolbar",
+          "command": "io.github.boomwj.session-browser-sidecar.open-toolbar",
           "group": "navigation",
           "order": 91
         }
