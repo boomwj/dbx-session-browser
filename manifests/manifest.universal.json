@@ -1,10 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/t8y2/dbx/main/plugins/manifest.schema.json",
   "manifest_version": 1,
-  "id": "worachart-jaru.session-browser",
+  "id": "boomwj.session-browser",
   "name": "Session Browser",
-  "version": "1.0.0",
-  "publisher": "worachart-jaru",
+  "version": "1.0.1",
+  "publisher": "boomwj",
   "description": "Live Session Browser for PostgreSQL, Oracle, SQL Server, MySQL family, and ClickHouse (Universal frontend-only with 1-click Copy Kill SQL).",
   "icon": "assets/plugin.svg",
   "engines": {
@@ -26,46 +26,46 @@
   "contributions": [
     {
       "type": "workbench",
-      "id": "worachart-jaru.session-browser.workbench",
+      "id": "boomwj.session-browser.workbench",
       "label": "Session Browser",
       "description": "Inspect live sessions, SQL, plans, locks, and waits across PostgreSQL, Oracle, SQL Server, MySQL family, and ClickHouse.",
       "icon": "assets/plugin.svg"
     },
     {
       "type": "context-menu",
-      "id": "worachart-jaru.session-browser.open-connection",
+      "id": "boomwj.session-browser.open-connection",
       "label": "Session Browser",
       "menu": "connection",
       "action": {
         "type": "open-workbench",
-        "workbench": "worachart-jaru.session-browser.workbench"
+        "workbench": "boomwj.session-browser.workbench"
       }
     },
     {
       "type": "command",
-      "id": "worachart-jaru.session-browser.open-toolbar",
+      "id": "boomwj.session-browser.open-toolbar",
       "label": "Session Browser",
       "description": "Open Live Session Browser",
       "icon": "assets/plugin.svg",
       "action": {
         "type": "open-workbench",
-        "workbench": "worachart-jaru.session-browser.workbench"
+        "workbench": "boomwj.session-browser.workbench"
       }
     },
     {
       "type": "menus",
-      "id": "worachart-jaru.session-browser.menus",
+      "id": "boomwj.session-browser.menus",
       "items": [
         {
           "location": "appToolbar",
-          "command": "worachart-jaru.session-browser.open-toolbar",
+          "command": "boomwj.session-browser.open-toolbar",
           "group": "navigation",
           "order": 90,
           "default_visible": true
         },
         {
           "location": "commandPalette",
-          "command": "worachart-jaru.session-browser.open-toolbar",
+          "command": "boomwj.session-browser.open-toolbar",
           "group": "navigation",
           "order": 90
         }

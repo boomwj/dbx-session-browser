@@ -18,7 +18,7 @@ bun run dev                       # vite dev server (UI only; needs DBX host bri
 bun run bump                      # SemVer patch bump across package.json + both manifests
 bun run bump:minor                # SemVer minor bump (resets patch to 0)
 bun run bump:major                # SemVer major bump (resets minor/patch to 0)
-bun run package:universal         # bumps patch + builds -> dist/worachart-jaru.session-browser-<ver>-universal.dbxp
+bun run package:universal         # bumps patch + builds -> dist/boomwj.session-browser-<ver>-universal.dbxp
 bun run package:sidecar           # bumps patch + builds UI & exe -> dist/*-windows-x64.dbxp
 bun run package:all               # bumps patch once + builds both .dbxp variants
 bun run package:all:current       # builds both .dbxp variants at current bumped version (use after bump:minor/major)
