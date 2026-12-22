@@ -3,7 +3,7 @@
   "manifest_version": 1,
   "id": "boomwj.session-browser-sidecar",
   "name": "Session Browser (Direct Kill Sidecar)",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "boomwj",
   "description": "Live Session Browser for PostgreSQL, Oracle, SQL Server, MySQL family, and ClickHouse with native Windows sidecar for direct Kill/Cancel on direct TCP/HTTP connections.",
   "icon": "assets/plugin.svg",
@@ -15,7 +15,8 @@
     "host.connections:read",
     "host.data:read",
     "host.plans:read",
-    "host.storage"
+    "host.storage",
+    "host.binary"
   ],
   "entrypoints": {
     "backend": {

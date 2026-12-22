@@ -2,10 +2,10 @@
 
 Live Session Browser for **PostgreSQL** (`>= 10`), **Oracle** (`V$` / `GV$` RAC / CDB-PDB `CON_ID`), **SQL Server** (`sys.dm_exec_*`), **MySQL family** (MySQL, MariaDB, TiDB, OceanBase, Doris, StarRocks), and **ClickHouse** (`system.processes`) packaged as two DBX plugins from one shared codebase:
 
-1. **Universal Frontend-Only (`boomwj.session-browser`)** — `dist/boomwj.session-browser-1.0.1-universal.dbxp`
+1. **Universal Frontend-Only (`boomwj.session-browser`)** — `dist/boomwj.session-browser-1.0.2-universal.dbxp`
    - Zero sidecar `.exe`, cross-platform (`universal`), works over SSH tunnels / JumpServers / proxies / Entra / SSO.
    - Kill / Cancel generates engine-specific SQL with safety guardrails and **1-click Copy Kill SQL** for DBX Query Tab.
-2. **Direct-Kill Windows Sidecar (`boomwj.session-browser-sidecar`)** — `dist/boomwj.session-browser-sidecar-1.0.1-windows-x64.dbxp`
+2. **Direct-Kill Windows Sidecar (`boomwj.session-browser-sidecar`)** — `dist/boomwj.session-browser-sidecar-1.0.2-windows-x64.dbxp`
    - Includes `bin/windows-x64/session-browser-sidecar.exe` (Bun-compiled TypeScript + `pg`, `oracledb` Thin mode, `tedious`, `mysql2`, native `fetch`) for direct TCP/HTTP Kill/Cancel execution with optional Windows DPAPI password storage, plus 1-click Copy Kill SQL fallback.
 
 ## Build & Package
@@ -22,8 +22,8 @@ bun test
 1. Open **DBX** → **Plugin Center** → **Settings**.
 2. Enable **Allow installing unsigned development packages** (Development-only unsigned packages).
 3. Install either or both `.dbxp` files from `dist/`:
-   - `dist/boomwj.session-browser-1.0.1-universal.dbxp`
-   - `dist/boomwj.session-browser-sidecar-1.0.1-windows-x64.dbxp`
+   - `dist/boomwj.session-browser-1.0.2-universal.dbxp`
+   - `dist/boomwj.session-browser-sidecar-1.0.2-windows-x64.dbxp`
 4. Open from any Connection right-click menu (**Session Browser**) or the App Toolbar / Command Palette.
 
 ## Publishing to DBX Marketplace (`t8y2/dbx-store`)

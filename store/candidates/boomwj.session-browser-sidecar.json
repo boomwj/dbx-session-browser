@@ -1,25 +1,37 @@
 {
+  "schemaVersion": 1,
   "id": "boomwj.session-browser-sidecar",
   "publisher": "boomwj",
+  "version": "1.0.2",
   "name": "Session Browser (Direct Kill Sidecar)",
   "description": "Live Session Browser for PostgreSQL, Oracle, SQL Server, MySQL family, and ClickHouse with native Windows sidecar for direct Kill/Cancel on direct TCP/HTTP connections.",
-  "version": "1.0.1",
-  "repository": "https://github.com/boomwj/dbx-session-browser",
-  "license": "MIT",
-  "engines": {
-    "dbx": ">=0.6.50",
-    "host_api": "^1.4"
-  },
+  "icon": "https://raw.githubusercontent.com/boomwj/dbx-session-browser/v1.0.2/assets/plugin.svg",
+  "tags": [
+    "session-browser",
+    "postgres",
+    "oracle",
+    "sqlserver",
+    "mysql",
+    "clickhouse",
+    "sidecar"
+  ],
   "permissions": [
     "host.connections:read",
     "host.data:read",
     "host.plans:read",
-    "host.storage"
+    "host.storage",
+    "host.binary"
   ],
-  "artifact": {
-    "target": "windows-x64",
-    "url": "https://github.com/boomwj/dbx-session-browser/releases/download/v1.0.1/boomwj.session-browser-sidecar-1.0.1-windows-x64.dbxp",
-    "sha256": "be5fefb37a0c74713b4609ec200e21d86e7d665273adf1ea2bd3b21a37c097a6",
-    "size": 56246686
-  }
+  "source": "https://github.com/boomwj/dbx-session-browser/tree/v1.0.2",
+  "homepage": "https://github.com/boomwj/dbx-session-browser",
+  "license": "MIT",
+  "releaseNotes": "Declare host.binary permission in manifest.json. Sidecar directly connects to user-configured databases over TCP/HTTP(S) to execute Kill/Cancel commands and invokes powershell.exe for optional Windows DPAPI password encryption.",
+  "targets": [
+    {
+      "target": "windows-x64",
+      "url": "https://github.com/boomwj/dbx-session-browser/releases/download/v1.0.2/boomwj.session-browser-sidecar-1.0.2-windows-x64.dbxp",
+      "sha256": "257366bf2a2565c12d7a0c86995d9745ca515be292e5fb7ae66a53fb698e90e8",
+      "size": 56246707
+    }
+  ]
 }

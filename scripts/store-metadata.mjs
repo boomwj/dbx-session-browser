@@ -36,7 +36,7 @@ mkdirSync(path.join(storeDir, "candidates"), { recursive: true });
 const publisherJson = {
   id: publisherId,
   name: publisherId,
-  url: `https://github.com/${repoSlug}`,
+  status: "unverified",
 };
 writeFileSync(
   path.join(storeDir, "publishers", `${publisherId}.json`),
@@ -45,28 +45,46 @@ writeFileSync(
 );
 
 const entries = [
-  { manifest: universalManifest, target: "universal" },
-  { manifest: sidecarManifest, target: "windows-x64" },
+  {
+    manifest: universalManifest,
+    target: "universal",
+    tags: ["session-browser", "postgres", "oracle", "sqlserver", "mysql", "clickhouse"],
+    releaseNotes:
+      "Add host.binary permission to sidecar variant and bump both plugins to v1.0.2. Universal variant remains frontend-only (read-only inspection + Copy Kill SQL).",
+  },
+  {
+    manifest: sidecarManifest,
+    target: "windows-x64",
+    tags: ["session-browser", "postgres", "oracle", "sqlserver", "mysql", "clickhouse", "sidecar"],
+    releaseNotes:
+      "Declare host.binary permission in manifest.json. Sidecar directly connects to user-configured databases over TCP/HTTP(S) to execute Kill/Cancel commands and invokes powershell.exe for optional Windows DPAPI password encryption.",
+  },
 ];
 
-for (const { manifest, target } of entries) {
+for (const { manifest, target, tags, releaseNotes } of entries) {
   const artifact = inspectArtifact(manifest, target);
   const candidate = {
+    schemaVersion: 1,
     id: manifest.id,
     publisher: manifest.publisher,
+    version: manifest.version,
     name: manifest.name,
     description: manifest.description,
-    version: manifest.version,
-    repository: `https://github.com/${repoSlug}`,
-    license: "MIT",
-    engines: manifest.engines,
+    icon: `https://raw.githubusercontent.com/${repoSlug}/v${manifest.version}/assets/plugin.svg`,
+    tags,
     permissions: manifest.permissions,
-    artifact: {
-      target: artifact.target,
-      url: artifact.url,
-      sha256: artifact.sha256,
-      size: artifact.size,
-    },
+    source: `https://github.com/${repoSlug}/tree/v${manifest.version}`,
+    homepage: `https://github.com/${repoSlug}`,
+    license: "MIT",
+    releaseNotes,
+    targets: [
+      {
+        target: artifact.target,
+        url: artifact.url,
+        sha256: artifact.sha256,
+        size: artifact.size,
+      },
+    ],
   };
   const outPath = path.join(storeDir, "candidates", `${manifest.id}.json`);
   writeFileSync(outPath, `${JSON.stringify(candidate, null, 2)}\n`, "utf8");
