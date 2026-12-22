@@ -50,14 +50,14 @@ const entries = [
     target: "universal",
     tags: ["session-browser", "postgres", "oracle", "sqlserver", "mysql", "clickhouse"],
     releaseNotes:
-      "Add host.binary permission to sidecar variant and bump both plugins to v1.0.2. Universal variant remains frontend-only (read-only inspection + Copy Kill SQL).",
+      `Release v${universalManifest.version} (${universalManifest.id}). Universal variant remains strictly frontend-only (read-only session/SQL/plan/lock/wait inspection + 1-click Copy Kill SQL).`,
   },
   {
     manifest: sidecarManifest,
     target: "windows-x64",
     tags: ["session-browser", "postgres", "oracle", "sqlserver", "mysql", "clickhouse", "sidecar"],
     releaseNotes:
-      "Declare host.binary permission in manifest.json. Sidecar directly connects to user-configured databases over TCP/HTTP(S) to execute Kill/Cancel commands and invokes powershell.exe for optional Windows DPAPI password encryption.",
+      `Release v${sidecarManifest.version} (${sidecarManifest.id}) with host.binary permission. Sidecar directly connects to user-configured databases over TCP/HTTP(S) (TLS cert verification disabled by default via rejectUnauthorized: false / trustServerCertificate: true) to execute Kill/Cancel commands and invokes powershell.exe for optional Windows DPAPI password encryption.`,
   },
 ];
 
