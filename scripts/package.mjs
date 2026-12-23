@@ -66,12 +66,14 @@ for (const item of entries) {
   zip.file(item.rel, item.data, {
     date: new Date("2026-01-01T00:00:00Z"),
     unixPermissions: item.rel.endsWith(".exe") ? 0o755 : 0o644,
+    createFolders: false,
   });
 }
 
 const checksumsJson = `${JSON.stringify({ algorithm: "sha256", files: filesChecksums }, null, 2)}\n`;
 zip.file("checksums.json", checksumsJson, {
   date: new Date("2026-01-01T00:00:00Z"),
+  createFolders: false,
 });
 
 const buffer = await zip.generateAsync({

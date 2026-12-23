@@ -45,6 +45,11 @@ describe("Packaged .dbxp integrity", () => {
       };
       expect(checksums.algorithm).toBe("sha256");
 
+      const dirEntries = Object.values(zip.files).filter(
+        (f) => f.dir || f.name.endsWith("/"),
+      );
+      expect(dirEntries).toEqual([]);
+
       const actualEntries = Object.keys(zip.files).filter(
         (name) => !zip.files[name]!.dir && name !== "checksums.json" && name !== "signature.json",
       );
